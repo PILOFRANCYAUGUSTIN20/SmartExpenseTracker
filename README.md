@@ -1,80 +1,120 @@
-# Smart Expense Tracker
+# 💰 Smart Expense Tracker
 
-A Java console-based expense management application that stores and
-retrieves expense information using MySQL and JDBC.
+A Java-based console application for managing personal expenses using
+MySQL and JDBC. The application allows users to add, view, calculate,
+categorize, and delete expenses through a simple menu-driven interface.
 
-## Features
+## 📌 Project Overview
 
-- Add Expense
-- View All Expenses
-- View Total Expense
-- View Expense by Category
-- Delete Expense
-- MySQL database connectivity
-- Persistent expense storage
+Smart Expense Tracker is a beginner-friendly database application built
+using Java, JDBC, MySQL, and Maven.
 
-## Technologies Used
+The application stores expense information in a MySQL database and
+provides CRUD-based operations through a command-line interface.
 
-- Java
-- MySQL
-- JDBC
-- Maven
-- Visual Studio Code
+## ✨ Features
 
-## Project Structure
+- ➕ Add a new expense
+- 📋 View all expenses
+- 💰 Calculate total expenses
+- 📊 View expenses by category
+- 🗑️ Delete an expense
+- 🗄️ Store data permanently in MySQL
+- 🔐 Use environment variables for database password
+- 🧩 Maven-based project structure
 
-SmartExpenseTracker
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Java | Application development |
+| JDBC | Database connectivity |
+| MySQL | Data storage |
+| Maven | Build and dependency management |
+| Git | Version control |
+| GitHub | Source code hosting |
+| VS Code | Development environment |
+
+## 🗂️ Project Structure
+
+```text
+SmartExpenseTracker/
 │
-├── src
-│   └── main
-│       └── java
+├── src/
+│   └── main/
+│       └── java/
 │           ├── Main.java
-│           └── database
+│           └── database/
 │               └── DatabaseConnection.java
 │
 ├── pom.xml
 ├── README.md
-└── .gitignore
+├── .gitignore
+└── target/
 
-## Database
+## ⚙️ Database Configuration
 
-Database Name:
+The application uses MySQL with JDBC.
 
-expense_tracker
+### 1. Create the Database
 
-Table Name:
+Open MySQL and run:
 
-expenses
+```sql
+CREATE DATABASE expense_tracker;
 
-### Table Columns
+USE expense_tracker;
+```
 
-| Column | Type | Description |
-|---|---|---|
-| id | INT | Unique expense ID |
-| description | VARCHAR(100) | Expense description |
-| amount | DECIMAL(10,2) | Expense amount |
-| category | VARCHAR(50) | Expense category |
-| expense_date | DATE | Date of expense |
+Create the `expenses` table:
 
-## How to Run
+```sql
+CREATE TABLE expenses (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    description VARCHAR(255),
+    amount DOUBLE,
+    category VARCHAR(100),
+    expense_date DATE
+);
+```
 
-### 1. Start MySQL
+### 2. Configure Database Password
 
-Make sure your MySQL server is running.
+The application reads the MySQL password from the `DB_PASSWORD` environment variable.
 
-### 2. Create the Database
+#### Windows PowerShell
 
-Create the `expense_tracker` database and `expenses` table in MySQL.
+```powershell
+$env:DB_PASSWORD="your_mysql_password"
+```
 
-### 3. Configure Database Connection
+If your MySQL account has no password:
 
-Open:
+```powershell
+$env:DB_PASSWORD=""
+```
 
-`src/main/java/database/DatabaseConnection.java`
+The MySQL username is configured as `root` in `DatabaseConnection.java`.
 
-Set your MySQL username and password.
+## ▶️ How to Run
 
-### 4. Compile the Project
+Compile the project:
 
-```bash
+```powershell
 mvn compile
+```
+
+Run the application:
+
+```powershell
+mvn exec:java "-Dexec.mainClass=Main"
+```
+
+The application will display a menu where you can:
+
+1. Add Expense
+2. View All Expenses
+3. View Total Expense
+4. View Expense by Category
+5. Delete Expense
+6. Exit
